@@ -22,7 +22,7 @@ There is no backend: all data lives in the browser (IndexedDB via Dexie). Data l
 device only when the user exports or shares a JSON sync file or a text scorecard.
 
 - **Users:** one scorer per match, usually on a mobile phone at the ground, often offline.
-- **Hosting:** GitHub Pages at `/box-cricket/`, deployed by CI on every merge to `main`.
+- **Hosting:** GitHub Pages at `/box-cricket-next/`, deployed by CI on every merge to `main`.
 - **Stack:** React 19, Vite 7, Dexie 4, vite-plugin-pwa (Workbox), Vitest, React Testing Library, fake-indexeddb.
 
 ## 2. Component inventory

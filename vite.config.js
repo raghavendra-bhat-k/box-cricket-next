@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
-  base: '/box-cricket/',
+  base: '/box-cricket-next/',
   test: {
     environment: 'jsdom',
     globals: true,
@@ -31,15 +31,15 @@ export default defineConfig({
         background_color: '#f5f5f0',
         display: 'standalone',
         orientation: 'portrait',
-        start_url: '/box-cricket/',
+        start_url: '/box-cricket-next/',
         icons: [
           {
-            src: '/box-cricket/icons/icon-192.png',
+            src: '/box-cricket-next/icons/icon-192.png',
             sizes: '192x192',
             type: 'image/png'
           },
           {
-            src: '/box-cricket/icons/icon-512.png',
+            src: '/box-cricket-next/icons/icon-512.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'any maskable'

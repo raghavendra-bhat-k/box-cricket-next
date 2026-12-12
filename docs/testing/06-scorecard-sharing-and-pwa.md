@@ -36,7 +36,7 @@ See [README.md](./README.md) for the status legend.
 | 3.1 | First load, service worker registers | Workbox precaches build assets (`registerType: 'autoUpdate'`) | ⚠️ |
 | 3.2 | Load app fully offline after first successful visit | App shell + assets served from cache; IndexedDB data available (Dexie is local-first) | ⚠️ |
 | 3.3 | New deploy while app is open | `autoUpdate` silently updates the service worker on next load — no user-facing "update available" prompt (`useRegisterSW`/needRefresh not wired up) | ❌ (gap — behavior exists via Workbox default but isn't surfaced to the user, and isn't tested) |
-| 3.4 | Install as PWA (Add to Home Screen) | Manifest specifies standalone display, portrait orientation, theme color `#1a472a`, `start_url: /box-cricket/`, 192/512 icons | ⚠️ |
+| 3.4 | Install as PWA (Add to Home Screen) | Manifest specifies standalone display, portrait orientation, theme color `#1a472a`, `start_url: /box-cricket-next/`, 192/512 icons | ⚠️ |
 | 3.5 | Status bar / theme-color sync with app palette | Confirmed by `App.test.jsx` | ✅ |
 | 3.6 | Explicit online/offline indicator in the UI | **Does not exist** — `navigator.onLine` is unused anywhere in the app | 🚫 |
 | 3.7 | Score a match fully offline, then come back online and export/share a sync file | Should work seamlessly since scoring never depends on network; sync/share is a manual user-triggered action, not automatic | ⚠️ |

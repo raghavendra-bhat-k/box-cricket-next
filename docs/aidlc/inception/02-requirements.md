@@ -163,7 +163,7 @@ rule:* a side is all out at `teamSize − 1` wickets. *v1 / v2:* quick scoring a
 |---|---|---|---|
 | NFR-1 | **Offline-first:** after the first load, every scoring and viewing feature works with no network. | ◐ (manual testing only) | T06 §3 |
 | NFR-2 | **No backend, privacy by default:** data stays on the device unless the user exports it. | ✔ | ARCH |
-| NFR-3 | **Installable PWA:** standalone, portrait, theme `#1a472a`, 192/512 icons, served from `/box-cricket/`. The service worker auto-updates. | ✔ | ARCH deployment |
+| NFR-3 | **Installable PWA:** standalone, portrait, theme `#1a472a`, 192/512 icons, served from `/box-cricket-next/`. The service worker auto-updates. | ✔ | ARCH deployment |
 | NFR-4 | **Data durability:** no recorded ball is lost on reload, crash or app update. All writes go to IndexedDB at the moment of the action. | ✔ | ARCH data flow |
 | NFR-5 | **Backward compatibility:** older records and files must still load. Use `??` defaults, add no migrations for non-indexed fields, and bump `SYNC_VERSION` when the file shape changes. | ✔ | CLAUDE.md, data model |
 | NFR-6 | **Storage resilience:** a failure in localStorage (private mode) must never crash the app. | ✔ | `settings.js` |

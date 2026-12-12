@@ -17,9 +17,9 @@ Node 20 is used in CI; match it locally.
 ## Build & hosting model
 
 - **Bundler**: Vite 7 (`vite build` → static assets in `dist/`).
-- **Base path**: `base: '/box-cricket/'` in `vite.config.js`. The app is served from a
-  sub-path (`https://<user>.github.io/box-cricket/`), so all asset URLs and the PWA
-  `start_url` are prefixed with `/box-cricket/`. **If the hosting path ever changes, this
+- **Base path**: `base: '/box-cricket-next/'` in `vite.config.js`. The app is served from a
+  sub-path (`https://<user>.github.io/box-cricket-next/`), so all asset URLs and the PWA
+  `start_url` are prefixed with `/box-cricket-next/`. **If the hosting path ever changes, this
   base and the manifest `start_url`/icon paths must change together.**
 - **Host**: GitHub Pages, serving the `gh-pages` branch. Purely static — no server runtime.
 
@@ -32,7 +32,7 @@ Configured via `vite-plugin-pwa` (Workbox) in `vite.config.js`:
   available" prompt (`useRegisterSW`/needRefresh is not wired up) — a known gap noted in
   `docs/testing/06-scorecard-sharing-and-pwa.md`.
 - **Manifest**: standalone display, portrait, theme `#1a472a`, background `#f5f5f0`,
-  `start_url: /box-cricket/`, 192/512 icons (512 is `any maskable`). `App.jsx` overrides the
+  `start_url: /box-cricket-next/`, 192/512 icons (512 is `any maskable`). `App.jsx` overrides the
   live `theme-color` meta to match the selected palette.
 - **Offline scope**: the app shell and assets are cached; all match data is already local
   (IndexedDB), so scoring works fully offline after the first successful load. There is no
@@ -50,7 +50,7 @@ graph LR
   subgraph Deploy["deploy.yml (on push to main)"]
     B["npm ci → npm run build"] --> P["npx gh-pages -d dist<br/>push to gh-pages branch"]
   end
-  P --> Pages["GitHub Pages serves gh-pages<br/>at /box-cricket/"]
+  P --> Pages["GitHub Pages serves gh-pages<br/>at /box-cricket-next/"]
 ```
 
 **`ci.yml`** (`.github/workflows/ci.yml`) — runs on every pull request and on pushes to
