@@ -23,7 +23,7 @@ graph TD
     RE["2.1 Reverse Engineering<br/>inception/01-reverse-engineering.md ✅ draft"] --> RA["2.3 Requirements Analysis<br/>inception/02-requirements.md ✅ draft"]
     RA --> G1{{"GATE 1<br/>Requirements review"}}
     G1 --> CON["Constitution<br/>/speckit.constitution<br/>(from CLAUDE.md + NFRs)"]
-    CON --> UG["2.7 Units Generation + 2.9 Delivery Planning<br/>inception/03-units-and-bolts.md"]
+    CON --> UG["2.6 Domain Design + 2.7 Units + 2.9 Delivery Planning<br/>inception/03 + 04 ✅ draft"]
     UG --> G2{{"GATE 2<br/>Backlog & bolt plan review"}}
   end
   subgraph CONS["Construction (repeat per Unit = one Spec Kit feature = one PR)"]
@@ -73,7 +73,8 @@ docs/aidlc/
   inception/
     01-reverse-engineering.md       ← stage 2.1 (draft)
     02-requirements.md              ← stage 2.3 (draft) — the living requirements baseline
-    03-units-and-bolts.md           ← after Gate 1
+    03-units-and-bolts.md           ← stages 2.7 + 2.9 (draft)
+    04-data-model-design.md         ← stage 2.6, domain design (direction approved)
   reviews/                          ← gate decisions log (date, gate, decision, notes)
 docs/testing/                       ← existing scenario catalog = test oracle (unchanged)
 .specify/                           ← created by `specify init` (scripts, constitution, templates)
@@ -89,13 +90,20 @@ specs/NNN-<unit>/                   ← one folder per Unit: spec.md, plan.md, t
 | B. Full AWS `aidlc` harness | `aidlc config --harness claude` installs a `/aidlc` skill, agents, hooks, 5 MCP servers and an `aidlc/` record tree | Most faithful to AI-DLC (33 stages, audit, reviewer agents), but heavy for this size, and it overlaps with Spec Kit |
 | C. Spec Kit only | Skip the AI-DLC framing | Loses the Inception baseline and the explicit gates you asked for |
 
-## 5. Immediate next steps
+## 5. Status and next steps
 
-1. **Gate 1 (you):** review `inception/01` and `inception/02`. Correct any requirement, and
-   decide OD-1…OD-10 (or mark one "defer").
-2. **Confirm the tooling option** (§4), then install Spec Kit on a branch and generate the
-   constitution.
-3. Claude writes `inception/03-units-and-bolts.md`. Likely first bolt: hygiene (OD-10:
-   `main` in CLAUDE.md, real README, coverage and lint in CI), then merge the pending
-   `feature/test-scenario-coverage-gaps` work, then the first product Unit you choose.
-4. Run the first Unit end to end through gates 3–6 as a pilot, then adjust this process.
+| Step | Artifact | Status |
+|---|---|---|
+| Reverse Engineering | `inception/01-reverse-engineering.md` | Draft, Gate 1 pending |
+| Requirements Analysis | `inception/02-requirements.md` | Draft, Gate 1 pending |
+| Units + Delivery Planning | `inception/03-units-and-bolts.md` | Draft, Gate 2 pending |
+| Domain Design (data model) | `inception/04-data-model-design.md` | Direction approved 2026-12-12; Gate 2 pending |
+| Spec Kit setup | `.specify/`, `.claude/skills/speckit-*` | Installed; constitution not yet written (unit H1) |
+| Gate decisions | `reviews/gate-log.md` | Kept up to date at each gate |
+
+Next:
+1. **Gate 1 (you):** approve `01`/`02` and decide OD-1…OD-10. OD-1, OD-2 and OD-4 now only set
+   default rule flags (04 §6.2), so they don't block U1 or U2.
+2. **Gate 2 (you):** approve the bolt order in `03` and answer 04 §13 Q1–Q6.
+3. Run the pilot: **B1 / U1** through `/speckit-specify` → G3 → `/speckit-plan` → G4 →
+   `/speckit-tasks` → `/speckit-implement` → G5 → PR → G6. In parallel, H1 (hygiene).
