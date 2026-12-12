@@ -171,6 +171,7 @@ rule:* a side is all out at `teamSize − 1` wickets. *v1 / v2:* quick scoring a
 | NFR-8 | **Delivery:** every change goes through a branch and a PR. CI must pass. Merging to `main` auto-deploys to GitHub Pages. | ✔ | `ci.yml`, `deploy.yml` |
 | NFR-9 | **Usability on mobile:** recording a common ball (runs) takes one tap. Extras and wickets take at most a sheet plus a value. | ◐ (implied, not measured) | T08 §2 |
 | NFR-10 | **Accessibility and performance targets:** *no evidence in the repo.* | ✘ | see OD-9 |
+| NFR-11 | **Scoring consistency (proposed):** every figure is calculated by one rules engine from recorded facts; editing any ball recalculates everything after it; invariants I1–I11 always hold. | ✘ | [04-data-model-design.md](./04-data-model-design.md), units U1–U5 |
 
 ---
 
