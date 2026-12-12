@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/box-cricket-next/sw.js', { scope: '/box-cricket-next/' })})}
